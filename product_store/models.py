@@ -1,5 +1,7 @@
 from django.db import models
 
+from django.db.models.signals import post_delete
+
 # Create your models here.
 class Product(models.Model):
 
@@ -31,3 +33,11 @@ class Product(models.Model):
 
     def __str__(self):
         return self.product_name
+
+
+def product_is_deleted(sender,instance,**kwargs):
+
+    print("product is deleted..")
+
+post_delete.connect(product_is_deleted,sender=Product)
+
